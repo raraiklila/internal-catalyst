@@ -1,0 +1,1340 @@
+:root {
+  /* Warna Background Kuning Warm (Ala Gambar 3) */
+  --bg-warm-yellow: #F8F1DE;
+  --bg-buttercream: #F2E5C6;
+  --bg-paper: #FFFDF5;
+
+  /* Warna Merah Retro (Ala Gambar 1) */
+  --retro-red: #8C1616;
+  --retro-red-dark: #680E0E;
+  --retro-red-bright: #B6261E;
+  --retro-red-soft: #F7E1D7;
+
+  /* Teks & Garis Retro */
+  --text-dark: #2B1111;
+  --text-body: #522925;
+  --text-muted: #845A52;
+  --border-retro: #8C1616;
+  --border-soft: #DECAA5;
+
+  /* Bayangan Retro Solid & Soft */
+  --shadow-retro: 4px 4px 0px #8C1616;
+  --shadow-retro-hover: 6px 6px 0px #680E0E;
+  --shadow-soft: 0 10px 28px rgba(43, 17, 17, 0.1);
+
+  /* Font Retro */
+  --font-serif: 'Bricolage Grotesque', 'Inter', sans-serif;
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-hand: 'Caveat', cursive;
+
+  --radius-md: 14px;
+  --radius-lg: 20px;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--bg-warm-yellow);
+  color: var(--text-dark);
+  font-family: var(--font-sans);
+  line-height: 1.65;
+  overflow-x: hidden;
+  position: relative;
+}
+
+/* Tekstur bintik kertas vintage retro halus */
+.paper-overlay {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 999;
+  opacity: 0.35;
+  background-image: radial-gradient(rgba(140, 22, 22, 0.08) 1px, transparent 1px);
+  background-size: 22px 22px;
+}
+
+/* ==========================================================================
+   TRANSISI ROBEKAN KERTAS (TORN PAPER EDGES — ALA GAMBAR 2)
+   ========================================================================== */
+.torn-edge {
+  position: relative;
+  width: 100%;
+  line-height: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 4;
+}
+
+.torn-edge svg {
+  display: block;
+  width: 100%;
+  height: 46px;
+}
+
+.torn-bottom {
+  margin-bottom: -1px;
+}
+
+/* ==========================================================================
+   NAVBAR (WARM CREAM-YELLOW + BORDER RETRO MERAH)
+   ========================================================================== */
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(248, 241, 222, 0.95);
+  backdrop-filter: blur(10px);
+  border-bottom: 2px solid var(--retro-red);
+}
+
+.nav-container {
+  max-width: 1160px;
+  margin: 0 auto;
+  padding: 13px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  color: var(--retro-red);
+  font-family: var(--font-serif);
+  font-size: 1.3rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.brand-icon {
+  font-size: 1.2rem;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.nav-links a {
+  text-decoration: none;
+  color: var(--text-dark);
+  font-size: 0.9rem;
+  font-weight: 700;
+  transition: color 0.2s;
+}
+
+.nav-links a:hover {
+  color: var(--retro-red);
+}
+
+.nav-links a.nav-cta {
+  background: var(--retro-red);
+  color: var(--bg-warm-yellow);
+  padding: 7px 16px;
+  border-radius: 99px;
+  border: 2px solid var(--retro-red);
+  box-shadow: 2px 2px 0px var(--text-dark);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.nav-links a.nav-cta:hover {
+  color: var(--bg-warm-yellow);
+  transform: translate(-1px, -1px);
+  box-shadow: 3px 3px 0px var(--text-dark);
+}
+
+/* ==========================================================================
+   HERO SECTION: BLOK MERAH RETRO + STIKER MIRING (ALA GAMBAR 1)
+   ========================================================================== */
+.hero-retro-band {
+  position: relative;
+  z-index: 1;
+  background-color: var(--retro-red);
+  background-image:
+    radial-gradient(circle at 20% 25%, rgba(248, 241, 222, 0.08) 0%, transparent 45%),
+    radial-gradient(circle at 80% 75%, rgba(0, 0, 0, 0.14) 0%, transparent 50%);
+  color: var(--bg-warm-yellow);
+  padding-top: 72px;
+  text-align: center;
+  overflow: hidden;
+}
+
+.hero-container {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 18px 28px 64px;
+  position: relative;
+}
+
+/* Stiker Pill Miring Interaktif (Posisi awal aman tidak nutupin tulisan + bisa di-drag!) */
+.retro-sticker {
+  position: absolute;
+  display: inline-block;
+  font-family: var(--font-serif);
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: var(--bg-warm-yellow);
+  border: 1.5px solid rgba(248, 241, 222, 0.8);
+  background: rgba(104, 14, 14, 0.65);
+  backdrop-filter: blur(4px);
+  padding: 6px 16px;
+  border-radius: 99px;
+  cursor: grab;
+  user-select: none;
+  touch-action: none;
+  z-index: 10;
+  transition: box-shadow 0.2s ease, background 0.2s ease;
+}
+
+.retro-sticker:hover {
+  background: rgba(104, 14, 14, 0.9);
+  box-shadow: 3px 3px 0px rgba(43, 17, 17, 0.45);
+}
+
+.retro-sticker.dragging {
+  cursor: grabbing;
+  background: var(--retro-red-dark);
+  box-shadow: 5px 5px 0px rgba(43, 17, 17, 0.55);
+  z-index: 30;
+}
+
+.sticker-1 {
+  top: 68px;
+  left: 11%;
+  transform: rotate(-10deg);
+}
+
+.sticker-2 {
+  top: 76px;
+  right: 18%;
+  transform: rotate(8deg);
+}
+
+.sticker-3 {
+  top: 154px;
+  right: 5.5%;
+  transform: rotate(-7deg);
+}
+
+.sticker-4 {
+  top: 158px;
+  left: 4.5%;
+  transform: rotate(9deg);
+}
+
+.hero-badge {
+  display: inline-block;
+  background: rgba(248, 241, 222, 0.14);
+  color: var(--bg-warm-yellow);
+  padding: 6px 18px;
+  border-radius: 99px;
+  font-size: 0.84rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  margin-bottom: 20px;
+  border: 1.5px solid rgba(248, 241, 222, 0.55);
+}
+
+.hero-title {
+  font-family: var(--font-serif);
+  font-size: clamp(2.1rem, 5vw, 3.45rem);
+  font-weight: 800;
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  color: var(--bg-warm-yellow);
+  margin-bottom: 18px;
+  text-shadow: 3px 3px 0px rgba(43, 17, 17, 0.35);
+}
+
+.hero-subtitle {
+  color: rgba(248, 241, 222, 0.9);
+  font-size: 1.04rem;
+  max-width: 650px;
+  margin: 0 auto 30px;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  justify-content: center;
+}
+
+/* ==========================================================================
+   RETRO MARQUEE TICKER (ALA STRIP BAWAH GAMBAR 1)
+   ========================================================================== */
+.retro-marquee {
+  background: var(--bg-warm-yellow);
+  border-bottom: 2px solid var(--retro-red);
+  padding: 12px 0;
+  overflow: hidden;
+  white-space: nowrap;
+  position: relative;
+  z-index: 2;
+}
+
+.marquee-track {
+  display: inline-flex;
+  align-items: center;
+  gap: 24px;
+  font-family: var(--font-serif);
+  font-size: 0.9rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: var(--retro-red);
+  animation: marqueeScroll 24s linear infinite;
+}
+
+.marquee-track .sparkle {
+  color: var(--retro-red-bright);
+  font-size: 1rem;
+}
+
+@keyframes marqueeScroll {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+/* ==========================================================================
+   BUTTONS (RETRO CHUNKY STYLE)
+   ========================================================================== */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 24px;
+  border-radius: 99px;
+  font-family: var(--font-sans);
+  font-size: 0.94rem;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+  border: 2px solid transparent;
+}
+
+.btn-primary {
+  background: var(--retro-red);
+  color: var(--bg-warm-yellow);
+  border-color: var(--text-dark);
+  box-shadow: 3px 3px 0px var(--text-dark);
+}
+
+.btn-primary:hover {
+  background: var(--retro-red-dark);
+  transform: translate(-2px, -2px);
+  box-shadow: 5px 5px 0px var(--text-dark);
+}
+
+.btn-cream {
+  background: var(--bg-warm-yellow);
+  color: var(--retro-red);
+  border-color: var(--text-dark);
+  box-shadow: 3px 3px 0px var(--text-dark);
+}
+
+.btn-cream:hover {
+  background: #FFFDF5;
+  transform: translate(-2px, -2px);
+  box-shadow: 5px 5px 0px var(--text-dark);
+}
+
+.btn-outline-cream {
+  background: transparent;
+  color: var(--bg-warm-yellow);
+  border: 2px solid var(--bg-warm-yellow);
+}
+
+.btn-outline-cream:hover {
+  background: rgba(248, 241, 222, 0.14);
+  transform: translateY(-2px);
+}
+
+.btn-full {
+  width: 100%;
+}
+
+/* ==========================================================================
+   WRAPPERS & SECTION HEADERS (WARM CREAM-YELLOW & BUTTERCREAM)
+   ========================================================================== */
+.memories-wrapper {
+  background-color: var(--bg-warm-yellow);
+  position: relative;
+  z-index: 1;
+}
+
+.letters-wrapper {
+  background-color: var(--bg-buttercream);
+  position: relative;
+  z-index: 1;
+}
+
+.memories-section,
+.letters-section {
+  max-width: 1160px;
+  margin: 0 auto;
+  padding: 64px 24px 72px;
+}
+
+.section-header {
+  text-align: center;
+  max-width: 680px;
+  margin: 0 auto 44px;
+}
+
+.section-tag {
+  display: inline-block;
+  font-family: var(--font-serif);
+  font-size: 0.84rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--retro-red);
+  background: var(--bg-paper);
+  border: 1.5px solid var(--retro-red);
+  padding: 4px 14px;
+  border-radius: 99px;
+  margin-bottom: 12px;
+  box-shadow: 2px 2px 0px var(--retro-red);
+}
+
+.section-title {
+  font-family: var(--font-serif);
+  font-size: clamp(1.95rem, 3.8vw, 2.75rem);
+  font-weight: 800;
+  color: var(--retro-red);
+  line-height: 1.18;
+  margin-bottom: 10px;
+  letter-spacing: -0.02em;
+}
+
+.section-desc {
+  color: var(--text-body);
+  font-size: 0.98rem;
+}
+
+.owner-highlight {
+  color: var(--retro-red);
+  font-weight: 800;
+}
+
+/* ==========================================================================
+   GALERI RETRO BENTO GRID (ALA REFERENSI 1940s BENTO GRID — TANPA TULISAN)
+   ========================================================================== */
+.bento-gallery-board {
+  background: var(--retro-red);
+  padding: 20px;
+  border-radius: 22px;
+  border: 2.5px solid var(--retro-red-dark);
+  box-shadow: 7px 7px 0px var(--retro-red-dark);
+}
+
+.bento-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 16px;
+}
+
+.bento-tile {
+  position: relative;
+  aspect-ratio: 1.35;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 3px solid var(--bg-warm-yellow);
+  background: var(--bg-warm-yellow);
+  cursor: pointer;
+  transition: transform 0.28s ease, box-shadow 0.28s ease;
+}
+
+.bento-tile:hover {
+  transform: translateY(-4px) scale(1.01);
+  box-shadow: 0 12px 24px rgba(43, 17, 17, 0.28);
+  z-index: 2;
+}
+
+.bento-tile img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.5s ease;
+}
+
+.bento-tile video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.bento-tile-video {
+  cursor: default;
+}
+
+.bento-tile:hover img {
+  transform: scale(1.025);
+}
+
+/* ==========================================================================
+   SEARCH BAR & 52 AMPLOP SURAT TERKUNCI
+   ========================================================================== */
+.search-bar-wrapper {
+  max-width: 600px;
+  margin: 0 auto 38px;
+  text-align: center;
+}
+
+.search-box {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: rgba(255, 253, 245, 0.85);
+  backdrop-filter: blur(8px);
+  border: 2.2px solid var(--retro-red);
+  border-radius: 99px;
+  padding: 8px 20px 8px 24px;
+  box-shadow: 0 4px 16px rgba(140, 22, 22, 0.08);
+  transition: transform 0.2s, box-shadow 0.2s, background 0.2s;
+}
+
+.search-box:focus-within {
+  background: var(--bg-paper);
+  transform: translateY(-1px);
+  box-shadow: 4px 4px 0px var(--retro-red);
+}
+
+.search-box input {
+  width: 100%;
+  border: none;
+  background: transparent;
+  padding: 8px 4px;
+  font-family: var(--font-sans);
+  font-size: 1.02rem;
+  font-weight: 500;
+  color: var(--text-dark);
+  outline: none;
+}
+
+.search-box input::placeholder {
+  color: var(--text-muted);
+}
+
+.search-eyes {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: transform 0.25s ease;
+}
+
+.search-eyes .eye-pupil {
+  transition: transform 0.25s ease;
+}
+
+.search-box:focus-within .search-eyes .eye-pupil {
+  transform: translate(-1.5px, -0.5px);
+}
+
+.search-box:hover .search-eyes {
+  transform: scale(1.06);
+}
+
+.clear-search {
+  background: var(--bg-buttercream);
+  border: 1.5px solid var(--retro-red);
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  cursor: pointer;
+  color: var(--retro-red);
+  font-weight: 700;
+  font-size: 0.82rem;
+  flex-shrink: 0;
+}
+
+.letters-counter {
+  margin-top: 12px;
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--text-body);
+}
+
+/* Grid 52 Kartu (4 Kolom Pas Rata!) */
+.letters-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(252px, 1fr));
+  gap: 22px;
+}
+
+.envelope-card {
+  background: var(--bg-paper);
+  border: 2px solid var(--retro-red);
+  border-radius: var(--radius-md);
+  padding: 22px 20px;
+  position: relative;
+  transition: transform 0.22s ease, box-shadow 0.22s ease;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  box-shadow: var(--shadow-retro);
+  overflow: hidden;
+}
+
+/* Pita Pos Retro Merah-Krem di bagian atas setiap kartu */
+.envelope-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 7px;
+  background: repeating-linear-gradient(
+    -45deg,
+    #8C1616,
+    #8C1616 12px,
+    #F8F1DE 12px,
+    #F8F1DE 22px,
+    #C64133 22px,
+    #C64133 34px,
+    #F8F1DE 34px,
+    #F8F1DE 44px
+  );
+  border-bottom: 1.5px solid var(--retro-red);
+}
+
+.envelope-card:hover {
+  transform: translate(-3px, -4px);
+  box-shadow: 7px 7px 0px var(--retro-red-dark);
+}
+
+.envelope-card.unlocked {
+  background: #FFFBF0;
+}
+
+.env-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+}
+
+.env-number {
+  font-family: var(--font-serif);
+  font-weight: 800;
+  font-size: 0.92rem;
+  color: var(--bg-warm-yellow);
+  background: var(--retro-red);
+  padding: 3px 11px;
+  border-radius: 99px;
+}
+
+.env-lock-status {
+  font-size: 0.76rem;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 99px;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  border: 1.5px solid transparent;
+}
+
+.env-lock-status.is-locked {
+  background: var(--bg-warm-yellow);
+  color: var(--retro-red);
+  border-color: var(--retro-red);
+}
+
+.env-lock-status.is-unlocked {
+  background: #DFF0E3;
+  color: #1F5B33;
+  border-color: #2F7D49;
+}
+
+/* Foto Bunder di Samping Nama & Divisi Polos */
+.env-profile-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 18px;
+}
+
+.env-avatar {
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  overflow: hidden;
+  flex-shrink: 0;
+  background: var(--bg-buttercream);
+  border: 2px solid var(--retro-red);
+  box-shadow: 2px 2px 0px var(--retro-red);
+}
+
+.env-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 22%;
+  transform: scale(1.3);
+  transform-origin: center 22%;
+  transition: transform 0.35s ease;
+}
+
+.envelope-card:hover .env-avatar img {
+  transform: scale(1.38);
+}
+
+.env-identity {
+  min-width: 0;
+  flex: 1;
+}
+
+.env-name {
+  font-family: var(--font-serif);
+  font-size: 1.28rem;
+  font-weight: 800;
+  color: var(--text-dark);
+  margin-bottom: 2px;
+  line-height: 1.2;
+}
+
+.env-role {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  margin-bottom: 0;
+}
+
+.env-footer {
+  border-top: 1.5px dashed var(--border-soft);
+  padding-top: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--retro-red);
+}
+
+.env-arrow {
+  transition: transform 0.2s;
+}
+
+.envelope-card:hover .env-arrow {
+  transform: translateX(4px);
+}
+
+/* Empty State */
+.empty-state {
+  text-align: center;
+  padding: 48px 20px;
+  background: var(--bg-paper);
+  border-radius: var(--radius-md);
+  border: 2px dashed var(--retro-red);
+}
+
+.empty-icon {
+  font-size: 3rem;
+  margin-bottom: 12px;
+}
+
+.empty-state h3 {
+  font-family: var(--font-serif);
+  color: var(--retro-red);
+  margin-bottom: 6px;
+}
+
+.empty-state p {
+  color: var(--text-body);
+  margin-bottom: 18px;
+}
+
+/* ==========================================================================
+   MODALS (PASSWORD & SURAT TERBUKA)
+   ========================================================================== */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  background: rgba(43, 17, 17, 0.68);
+  backdrop-filter: blur(5px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  overflow-y: auto;
+}
+
+.hidden {
+  display: none !important;
+}
+
+.modal-card {
+  background: var(--bg-warm-yellow);
+  border: 2.5px solid var(--retro-red);
+  border-radius: var(--radius-lg);
+  box-shadow: 8px 8px 0px var(--retro-red-dark);
+  position: relative;
+  width: 100%;
+  animation: modalFadeIn 0.25s ease-out;
+}
+
+@keyframes modalFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.modal-close {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 2px solid var(--retro-red);
+  background: var(--bg-paper);
+  color: var(--retro-red);
+  cursor: pointer;
+  font-size: 1rem;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.2s, color 0.2s;
+  z-index: 5;
+}
+
+.modal-close:hover {
+  background: var(--retro-red);
+  color: var(--bg-warm-yellow);
+}
+
+/* PASSWORD MODAL */
+.password-modal-card {
+  max-width: 440px;
+  padding: 36px 28px;
+  text-align: center;
+}
+
+.lock-badge {
+  width: 60px;
+  height: 60px;
+  margin: 0 auto 14px;
+  background: var(--bg-paper);
+  border: 2px solid var(--retro-red);
+  box-shadow: 3px 3px 0px var(--retro-red);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.7rem;
+}
+
+.pw-badges-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+}
+
+.modal-number {
+  font-size: 0.78rem;
+  font-weight: 800;
+  color: var(--bg-warm-yellow);
+  background: var(--retro-red);
+  padding: 4px 12px;
+  border-radius: 99px;
+}
+
+.modal-division-badge {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  display: block;
+  width: 100%;
+  margin-top: 2px;
+}
+
+.modal-title {
+  font-family: var(--font-serif);
+  font-size: 1.85rem;
+  font-weight: 800;
+  color: var(--retro-red);
+  margin-bottom: 8px;
+}
+
+.modal-subtitle {
+  font-size: 0.92rem;
+  color: var(--text-body);
+  margin-bottom: 22px;
+}
+
+.input-group {
+  position: relative;
+  display: flex;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.input-group input {
+  width: 100%;
+  padding: 13px 68px 13px 16px;
+  border: 2px solid var(--retro-red);
+  border-radius: 12px;
+  font-family: var(--font-sans);
+  font-size: 0.98rem;
+  background: var(--bg-paper);
+  color: var(--text-dark);
+  outline: none;
+}
+
+.pw-eye-btn {
+  position: absolute;
+  right: 12px;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2px;
+  transition: transform 0.2s ease;
+}
+
+.pw-eye-btn:hover {
+  transform: scale(1.08);
+}
+
+.error-text {
+  color: var(--retro-red-bright);
+  font-size: 0.86rem;
+  font-weight: 700;
+  margin-bottom: 12px;
+}
+
+.hint-box {
+  margin-bottom: 18px;
+}
+
+.hint-toggle-btn {
+  background: transparent;
+  border: none;
+  color: var(--retro-red);
+  font-size: 0.85rem;
+  font-weight: 700;
+  cursor: pointer;
+  text-decoration: underline;
+}
+
+.hint-content {
+  margin-top: 6px;
+  font-size: 0.84rem;
+  background: var(--bg-paper);
+  border: 1.5px dashed var(--retro-red);
+  padding: 8px 12px;
+  border-radius: 8px;
+  color: var(--text-body);
+}
+
+/* ==========================================================================
+   MODAL 2: SURAT TERBUKA + FORM BALASAN LENGKAP
+   ========================================================================== */
+.letter-modal-card {
+  max-width: 740px;
+  max-height: 90vh;
+  overflow-y: auto;
+  padding: 34px 30px;
+}
+
+.letter-paper {
+  background: var(--bg-paper);
+  border: 2px solid var(--retro-red);
+  border-radius: 16px;
+  padding: 32px 28px;
+  position: relative;
+  box-shadow: 4px 4px 0px var(--retro-red);
+}
+
+.letter-stamp {
+  position: absolute;
+  top: 22px;
+  right: 22px;
+  border: 2px dashed var(--retro-red);
+  color: var(--retro-red);
+  padding: 6px 10px;
+  border-radius: 6px;
+  text-align: center;
+  transform: rotate(3deg);
+  font-size: 0.65rem;
+  font-weight: 800;
+  letter-spacing: 0.07em;
+  line-height: 1.25;
+}
+
+.letter-stamp strong {
+  display: block;
+  font-size: 1.05rem;
+}
+
+.letter-header {
+  margin-bottom: 24px;
+  padding-right: 110px;
+  border-bottom: 2px dashed var(--border-soft);
+  padding-bottom: 16px;
+}
+
+.letter-to-label {
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text-muted);
+  font-weight: 700;
+}
+
+.letter-recipient-name {
+  font-family: var(--font-serif);
+  font-size: 2.05rem;
+  font-weight: 800;
+  color: var(--retro-red);
+  line-height: 1.15;
+  margin: 4px 0 6px;
+}
+
+.letter-recipient-division {
+  display: block;
+  font-size: 0.92rem;
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+.letter-body {
+  font-size: 1.03rem;
+  color: var(--text-dark);
+  line-height: 1.8;
+  margin-bottom: 26px;
+}
+
+.letter-body p {
+  margin-bottom: 16px;
+}
+
+.letter-signature {
+  text-align: right;
+  margin-top: 20px;
+}
+
+.sig-greeting {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+
+.sig-name {
+  font-family: var(--font-hand);
+  font-size: 2.15rem;
+  color: var(--retro-red);
+}
+
+.scrapbook-divider {
+  text-align: center;
+  margin: 26px 0;
+  color: var(--retro-red);
+  font-size: 0.95rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+}
+
+/* Form Balasan */
+.reply-section {
+  background: var(--bg-buttercream);
+  border: 2px solid var(--retro-red);
+  border-radius: 18px;
+  padding: 28px 24px;
+  box-shadow: 4px 4px 0px var(--retro-red);
+}
+
+.sender-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--bg-paper);
+  border: 1.5px solid var(--retro-red);
+  padding: 5px 14px;
+  border-radius: 99px;
+  font-size: 0.82rem;
+  color: var(--text-body);
+  margin-bottom: 12px;
+}
+
+.sender-pill strong {
+  color: var(--retro-red);
+}
+
+.reply-title {
+  font-family: var(--font-serif);
+  font-size: 1.6rem;
+  font-weight: 800;
+  color: var(--retro-red);
+  margin-bottom: 6px;
+}
+
+.reply-desc {
+  font-size: 0.91rem;
+  color: var(--text-body);
+  margin-bottom: 22px;
+}
+
+.feedback-form {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.form-field label {
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: var(--text-dark);
+}
+
+.req {
+  color: var(--retro-red-bright);
+}
+
+.form-field input,
+.form-field textarea {
+  width: 100%;
+  padding: 12px 14px;
+  border: 2px solid var(--border-soft);
+  border-radius: 10px;
+  font-family: var(--font-sans);
+  font-size: 0.95rem;
+  background: var(--bg-paper);
+  color: var(--text-dark);
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+  resize: vertical;
+}
+
+.form-field input:focus,
+.form-field textarea:focus {
+  border-color: var(--retro-red);
+  box-shadow: 3px 3px 0px rgba(140, 22, 22, 0.2);
+}
+
+.readonly-input {
+  background: var(--bg-warm-yellow) !important;
+  border-color: var(--retro-red) !important;
+  color: var(--retro-red) !important;
+  font-weight: 700;
+  cursor: not-allowed;
+}
+
+/* Box Khusus Mutualan IG First & Second */
+.ig-mutual-box {
+  background: var(--bg-paper);
+  border: 2px dashed var(--retro-red);
+  padding: 16px;
+  border-radius: 12px;
+}
+
+.ig-second-callout {
+  font-size: 0.88rem;
+  color: var(--text-dark);
+  background: var(--bg-warm-yellow);
+  border: 1px solid var(--border-soft);
+  padding: 8px 12px;
+  border-radius: 8px;
+  margin-bottom: 6px;
+}
+
+.ig-second-callout strong {
+  color: var(--retro-red);
+  font-weight: 800;
+  user-select: all;
+}
+
+.form-status {
+  padding: 14px 16px;
+  border-radius: 10px;
+  font-size: 0.92rem;
+  font-weight: 600;
+}
+
+.form-status.success {
+  background: #DFF0E3;
+  color: #1F5B33;
+  border: 2px solid #2F7D49;
+}
+
+.form-status.error {
+  background: #FDEAE8;
+  color: #8C1616;
+  border: 2px solid #8C1616;
+}
+
+/* ==========================================================================
+   LIGHTBOX PHOTO MODAL
+   ========================================================================== */
+.photo-lightbox-card {
+  background: var(--bg-paper);
+  border: 2.5px solid var(--retro-red);
+  box-shadow: 8px 8px 0px var(--retro-red-dark);
+  padding: 18px 18px 24px;
+  border-radius: 12px;
+  max-width: 680px;
+  width: 100%;
+  position: relative;
+  text-align: center;
+}
+
+.photo-lightbox-card img {
+  width: 100%;
+  max-height: 70vh;
+  object-fit: contain;
+  border-radius: 6px;
+  margin-bottom: 14px;
+}
+
+.lightbox-caption p {
+  font-family: var(--font-hand);
+  font-size: 1.65rem;
+  color: var(--retro-red);
+}
+
+/* ==========================================================================
+   FOOTER (RETRO DEEP RED)
+   ========================================================================== */
+.footer {
+  background: var(--retro-red);
+  color: var(--bg-warm-yellow);
+  text-align: center;
+  padding: 36px 24px 96px;
+  position: relative;
+  z-index: 1;
+}
+
+.footer-handwriting {
+  font-family: var(--font-serif);
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  color: var(--bg-warm-yellow);
+  margin-bottom: 12px;
+  line-height: 1.2;
+}
+
+.footer-copy {
+  font-size: 0.9rem;
+  color: rgba(248, 241, 222, 0.85);
+}
+
+.footer-owner {
+  color: #FFE49E;
+}
+
+/* ==========================================================================
+   RESPONSIVE
+   ========================================================================== */
+@media (max-width: 1120px) {
+  .retro-sticker {
+    display: none;
+  }
+}
+
+@media (max-width: 860px) {
+  .torn-edge svg {
+    height: 30px;
+  }
+}
+
+@media (max-width: 640px) {
+  .nav-container {
+    padding: 12px 16px;
+  }
+
+  .brand {
+    font-size: 1.1rem;
+  }
+
+  .nav-links {
+    gap: 12px;
+  }
+
+  .nav-links a {
+    font-size: 0.84rem;
+  }
+
+  .nav-links a.nav-cta {
+    padding: 6px 12px;
+  }
+
+  .hero-retro-band {
+    padding-top: 44px;
+  }
+
+  .hero-container {
+    padding: 12px 18px 44px;
+  }
+
+  .memories-section,
+  .letters-section {
+    padding: 44px 16px 56px;
+  }
+
+  .search-box {
+    padding: 6px 14px 6px 18px;
+  }
+
+  .search-box input {
+    font-size: 0.92rem;
+  }
+
+  .letter-modal-card {
+    padding: 22px 16px;
+  }
+
+  .letter-paper {
+    padding: 24px 16px;
+  }
+
+  .letter-stamp {
+    position: static;
+    display: inline-block;
+    margin-bottom: 12px;
+    transform: none;
+  }
+
+  .letter-header {
+    padding-right: 0;
+  }
+
+}
