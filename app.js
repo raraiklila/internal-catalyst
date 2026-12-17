@@ -31,7 +31,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   async function decryptLockedPayload(payload, passwordInputStr) {
     if (!window.crypto || !window.crypto.subtle) {
-      throw new Error("Web Crypto API membutuhkan HTTPS atau localhost.");
+      throw new Error("The Web Crypto API requires HTTPS or localhost.");
     }
     const enc = new TextEncoder();
     const pwBytes = enc.encode(passwordInputStr.trim().toLowerCase());
@@ -193,7 +193,7 @@ document.addEventListener("DOMContentLoaded", () => {
         video.controls = true;
         video.playsInline = true;
         video.preload = "metadata";
-        video.setAttribute("aria-label", item.caption || "Video kenangan Internal Catalyst");
+        video.setAttribute("aria-label", item.caption || "Internal Catalyst memory video");
         card.appendChild(video);
       } else {
         const image = document.createElement("img");
@@ -247,7 +247,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     filtered.forEach((person) => {
       const isUnlocked = unlockedIds.includes(person.id);
-      const divisionLabel = person.division || person.role || "Internal Catalystku";
+      const divisionLabel = person.division || person.role || "Internal Catalyst";
       const photoSrc =
         person.photo ||
         "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=600&q=80";
@@ -314,8 +314,8 @@ document.addEventListener("DOMContentLoaded", () => {
       return;
     }
 
-    const divisionLabel = person.division || person.role || "Internal Catalystku";
-    pwModalNumber.textContent = `Amplop #${formatNumber(person.id)}`;
+    const divisionLabel = person.division || person.role || "Internal Catalyst";
+    pwModalNumber.textContent = `Letter #${formatNumber(person.id)}`;
     pwModalDivision.textContent = divisionLabel;
     pwModalName.textContent = person.name;
     passwordInput.value = "";
@@ -325,7 +325,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     if (person.hint && person.hint.trim() !== "") {
       passwordHintBox.classList.remove("hidden");
-      hintText.textContent = `Petunjuk: ${person.hint}`;
+      hintText.textContent = `Hint: ${person.hint}`;
       hintText.classList.add("hidden");
     } else {
       passwordHintBox.classList.add("hidden");
@@ -390,7 +390,7 @@ document.addEventListener("DOMContentLoaded", () => {
         passwordInput.select();
       }
     } catch (err) {
-      passwordError.textContent = "Terjadi kendala saat membuka kunci. Pastikan web dibuka lewat link (HTTP/HTTPS).";
+      passwordError.textContent = "Something went wrong while unlocking this letter. Make sure you opened the site using its HTTP/HTTPS link.";
       passwordError.classList.remove("hidden");
     } finally {
       if (submitBtn) submitBtn.disabled = false;
@@ -403,7 +403,7 @@ document.addEventListener("DOMContentLoaded", () => {
   function openLetterModal(person) {
     currentRecipient = person;
     const numFormatted = `#${formatNumber(person.id)}`;
-    const divisionLabel = person.division || person.role || "Internal Catalystku";
+    const divisionLabel = person.division || person.role || "Internal Catalyst";
 
     letterStampNumber.textContent = numFormatted;
     letterRecipientName.textContent = person.name;
@@ -434,7 +434,7 @@ document.addEventListener("DOMContentLoaded", () => {
     hiddenSenderName.value = person.name;
     hiddenSenderDivision.value = divisionLabel;
     hiddenSenderId.value = numFormatted;
-    hiddenEmailSubject.value = `Balasan Surat Internal Catalystku dari ${person.name} (${divisionLabel} - ${numFormatted})`;
+    hiddenEmailSubject.value = `Internal Catalyst reply from ${person.name} (${divisionLabel} - ${numFormatted})`;
     hiddenFromName.value = `${person.name} (${divisionLabel})`;
     senderNicknameInput.value = `${person.name} — ${divisionLabel}`;
 
@@ -462,7 +462,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const kesanText = kesanForRaraInput.value.trim();
     const evaluasiText = evaluasiForRaraInput.value.trim();
     const pesanText = pesanForRaraInput.value.trim();
-    const igFirstText = senderIgInput.value.trim() || "(Tidak diisi)";
+    const igFirstText = senderIgInput.value.trim() || "(Not provided)";
 
     const isWeb3Forms = CONFIG.emailProvider === "web3forms";
     const isUnconfiguredWeb3 =
@@ -477,9 +477,9 @@ document.addEventListener("DOMContentLoaded", () => {
     if (isUnconfiguredWeb3 || isUnconfiguredFormspree) {
       formStatusMessage.className = "form-status error";
       formStatusMessage.innerHTML = `
-        <strong>Mode Simulasi (Link Formspree Belum Diisi):</strong><br/>
-        Kesan, Evaluasi, Pesan, & IG dari <strong>${currentRecipient.name} (${divisionLabel})</strong> sudah terbaca rapi oleh sistem! 
-        Jangan lupa tempelkan URL Endpoint <em>Formspree</em> kamu (contoh: <code>https://formspree.io/f/xxxxxx</code>) di bagian <code>formspreeEndpoint</code> pada file <code>data.js</code> supaya langsung terkirim ke inbox emailmu ya.
+        <strong>Simulation mode (Formspree endpoint not configured):</strong><br/>
+        The feedback, message, and Instagram handle for <strong>${currentRecipient.name} (${divisionLabel})</strong> are ready.
+        Add your Formspree endpoint URL (for example, <code>https://formspree.io/f/xxxxxx</code>) to <code>formspreeEndpoint</code> in <code>data.secret.js</code>, then regenerate <code>data.js</code> to enable email delivery.
       `;
       formStatusMessage.classList.remove("hidden");
       return;
@@ -495,7 +495,7 @@ document.addEventListener("DOMContentLoaded", () => {
       if (isWeb3Forms) {
         const payload = {
           access_key: CONFIG.web3formsAccessKey,
-          subject: `Surat Balasan untuk ${CONFIG.ownerName} — Dari: ${currentRecipient.name} (${divisionLabel} • ${numFormatted})`,
+          subject: `Reply to ${CONFIG.ownerName} — From: ${currentRecipient.name} (${divisionLabel} • ${numFormatted})`,
           from_name: `${currentRecipient.name} (${divisionLabel})`,
           Pengirim_Amplop: `${currentRecipient.name} (Amplop ${numFormatted})`,
           Biro: divisionLabel,
@@ -525,7 +525,7 @@ document.addEventListener("DOMContentLoaded", () => {
       if (response.ok) {
         formStatusMessage.className = "form-status success";
         formStatusMessage.innerHTML = `
-          <strong>Terkirim!</strong> Makasih banyak yaa <strong>${currentRecipient.name}</strong>! Kesan, evaluasi, pesan, & IG kamu udah masuk ke email ${CONFIG.ownerName}. Jangan lupa mutualan IG second juga yaa!
+          <strong>Sent!</strong> Thanks so much, <strong>${currentRecipient.name}</strong>! Your feedback, message, and Instagram handle have been sent to ${CONFIG.ownerName}'s inbox. Feel free to follow each other on Instagram!
         `;
         formStatusMessage.classList.remove("hidden");
         kesanForRaraInput.value = "";
@@ -534,12 +534,12 @@ document.addEventListener("DOMContentLoaded", () => {
         senderIgInput.value = "";
         submitBtnText.textContent = "Sent";
       } else {
-        throw new Error("Gagal mengirim ke server email.");
+        throw new Error("Failed to send to the email server.");
       }
     } catch (err) {
       formStatusMessage.className = "form-status error";
       formStatusMessage.textContent =
-        "Maaf, terjadi kendala jaringan saat mengirim pesan. Coba klik kirim sekali lagi yaa!";
+        "Sorry, there was a network issue while sending your message. Please try again.";
       formStatusMessage.classList.remove("hidden");
       submitFeedbackBtn.disabled = false;
       submitBtnText.textContent = "Send to Moms";
