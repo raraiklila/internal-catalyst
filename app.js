@@ -390,6 +390,8 @@ document.addEventListener("DOMContentLoaded", () => {
         passwordInput.select();
       }
     } catch (err) {
+      console.error("Unable to unlock letter:", err);
+      passwordModal.classList.remove("hidden");
       passwordError.textContent = "Something went wrong while unlocking this letter. Make sure you opened the site using its HTTP/HTTPS link.";
       passwordError.classList.remove("hidden");
     } finally {
@@ -442,7 +444,7 @@ document.addEventListener("DOMContentLoaded", () => {
     kesanForRaraInput.value = "";
     evaluasiForRaraInput.value = "";
     pesanForRaraInput.value = "";
-    senderIgInput.value = "";
+    if (senderIgInput) senderIgInput.value = "";
     formStatusMessage.classList.add("hidden");
     submitFeedbackBtn.disabled = false;
     submitBtnText.textContent = "Send to Moms";
@@ -462,7 +464,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const kesanText = kesanForRaraInput.value.trim();
     const evaluasiText = evaluasiForRaraInput.value.trim();
     const pesanText = pesanForRaraInput.value.trim();
-    const igFirstText = senderIgInput.value.trim() || "(Not provided)";
+    const igFirstText = senderIgInput ? senderIgInput.value.trim() || "(Not provided)" : "(Not provided)";
 
     const isWeb3Forms = CONFIG.emailProvider === "web3forms";
     const isUnconfiguredWeb3 =
@@ -531,7 +533,7 @@ document.addEventListener("DOMContentLoaded", () => {
         kesanForRaraInput.value = "";
         evaluasiForRaraInput.value = "";
         pesanForRaraInput.value = "";
-        senderIgInput.value = "";
+        if (senderIgInput) senderIgInput.value = "";
         submitBtnText.textContent = "Sent";
       } else {
         throw new Error("Failed to send to the email server.");
