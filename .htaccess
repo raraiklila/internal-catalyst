@@ -1,0 +1,3 @@
+<FilesMatch "^(data\.secret\.js|DAFTAR-PASSWORD\.txt|encrypt_data\.py|KUNCI-PESAN\.bat)$">
+  Require all denied
+</FilesMatch>

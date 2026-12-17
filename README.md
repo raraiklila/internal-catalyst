@@ -1,6 +1,6 @@
 # ♥️ Panduan Lengkap Website: Internal Catalystku — Kak Rara
 
-Untuk mengubah konfigurasi dan surat, edit `..\internal-catalyst-edit\data.secret.js`, lalu jalankan `..\internal-catalyst-edit\KUNCI-PESAN.bat`. Script tersebut akan membuat ulang `data.js` yang aman untuk dipublikasikan; jangan edit `data.js` secara manual.
+Untuk mengubah konfigurasi dan surat, edit `data.secret.js` di folder ini, lalu jalankan `KUNCI-PESAN.bat`. Script membuat ulang `data.js` dengan pesan terenkripsi. Atur Vercel agar memakai folder `internal-catalyst` sebagai root. Jangan commit `data.secret.js` atau `DAFTAR-PASSWORD.txt`; keduanya berisi data pribadi dan harus tetap lokal.
 
 ---
 
